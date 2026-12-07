@@ -1,0 +1,27 @@
+[
+  {
+    "mensaje": "Te quiero mucho, vení que te doy un abrazo.",
+    "reglas": "afecto",
+    "supervisado": "afecto"
+  },
+  {
+    "mensaje": "¡Aprobé el examen! 😄",
+    "reglas": "alegria",
+    "supervisado": "enojo"
+  },
+  {
+    "mensaje": "Me da bronca que cancelen a último momento.",
+    "reglas": "enojo",
+    "supervisado": "afecto"
+  },
+  {
+    "mensaje": "Hoy te extraño mucho 😢",
+    "reglas": "tristeza",
+    "supervisado": "tristeza"
+  },
+  {
+    "mensaje": "La reunión empieza a las tres.",
+    "reglas": "neutral",
+    "supervisado": "neutral"
+  }
+]

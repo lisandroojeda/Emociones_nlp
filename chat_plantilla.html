@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chat con emociones</title>
+<style>
+:root{color-scheme:light;--ink:#152341;--muted:#4b5871;--border:#dce3f1;--blue:#214b93;--page:#eff3fa;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif}
+main{max-width:1160px;margin:0 auto;padding:clamp(24px,5vw,64px) clamp(16px,4vw,44px)}
+header{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:24px}
+h1{font-size:clamp(2rem,5vw,3.25rem);letter-spacing:-.065em;line-height:1.08;margin:0 0 10px}
+p{margin:0}
+.subtitle,.subtle{color:var(--muted)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(235px,300px);gap:20px;align-items:start}
+.panel{background:var(--white);border:1px solid var(--border);border-radius:22px;overflow:hidden;box-shadow:0 16px 30px -30px #1c3b7590}
+.toolbar{display:flex;align-items:end;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--border)}
+label{font-size:.88rem;font-weight:650}
+select,textarea,button{font:inherit}
+select,textarea{color:var(--ink);border:1px solid #a9b7cf;border-radius:10px;background:#fff}
+select{padding:6px 28px 6px 9px;margin:3px 0 0}
+button{cursor:pointer}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #286cc7;outline-offset:3px}
+button.secondary{border:1px solid var(--border);border-radius:10px;color:var(--blue);background:#fff;padding:7px 11px}
+button.secondary:hover,.example:hover{background:#edf4ff}
+.thread{padding:20px;min-height:clamp(230px,40vh,390px);max-height:460px;overflow:auto;display:flex;flex-direction:column;align-items:flex-end;gap:12px;background:#f9fbff}
+.empty{margin:auto;text-align:center;color:var(--muted)}
+.bubble{max-width:min(91%,570px);padding:11px 14px;border-radius:15px 15px 4px 15px;background:var(--bubble);overflow-wrap:anywhere}
+.bubble p{white-space:pre-wrap}
+.bubble small{display:block;margin-top:6px;color:#34415b;font-size:.77rem}
+.bubble small strong{color:var(--ink)}
+form{padding:16px 20px 18px;border-top:1px solid var(--border)}
+textarea{display:block;resize:vertical;width:100%;min-height:75px;padding:10px 11px;margin:5px 0 8px}
+.actions{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.primary{padding:9px 16px;color:white;background:var(--blue);border:0;border-radius:10px;font-weight:650}
+.primary:hover{background:#183c77}
+#status{min-height:1.25em;font-size:.86rem;color:#893326}
+aside{padding:19px 18px}
+h2{font-size:1rem;margin:0 0 10px}
+.legend,.examples{list-style:none;padding:0;margin:0}
+.legend{display:grid;gap:7px;margin-bottom:22px}
+.legend li{display:flex;align-items:center;gap:9px;font-size:.88rem}
+.swatch{width:15px;height:15px;border-radius:50%;border:1px solid #4658796f}
+.examples{display:grid;gap:6px}
+.example{width:100%;padding:7px 9px;text-align:left;color:var(--blue);background:#f6f9ff;border:1px solid #e4ecfb;border-radius:9px;font-size:.85rem}
+.footnote{font-size:.84rem;margin-top:16px;color:var(--muted)}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.toolbar{padding-inline:13px}form,.thread{padding-inline:13px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div><h1>Chat con emociones</h1><p class="subtitle">Probá cómo se clasifica el tono de un mensaje breve en español.</p></div>
+</header>
+<div class="layout">
+<section class="panel" aria-label="Prototipo de chat">
+  <div class="toolbar">
+    <label for="method">Método<br><select id="method"><option value="reglas">Reglas</option><option value="modelo">TF-IDF + regresión logística</option></select></label>
+    <button class="secondary" id="clear" type="button">Limpiar chat</button>
+  </div>
+  <div class="thread" id="thread" role="log" aria-label="Mensajes clasificados" aria-live="polite">
+    <p class="empty" id="empty">Los mensajes clasificados aparecen acá.</p>
+  </div>
+  <form id="composer">
+    <label for="message">Mensaje</label>
+    <textarea id="message" rows="2" required placeholder="Escribí un mensaje…" aria-describedby="counter status"></textarea>
+    <div class="actions"><span class="subtle" id="counter">0 / 280</span><button class="primary" type="submit">Clasificar</button></div>
+    <div id="status" role="status"></div>
+  </form>
+</section>
+<aside class="panel">
+  <h2>Categorías</h2><ul id="legend" class="legend"></ul>
+  <h2>Mensajes de ejemplo</h2><ul id="examples" class="examples"></ul>
+</aside>
+</div>
+<p class="footnote">La categoría es una predicción sobre el texto. El procesamiento ocurre en este navegador y el chat se borra al recargar.</p>
+</main>
+<script id="model-data" type="application/json">/*MODELO_JSON*/</script>
+<script>
+"use strict";
+const model = JSON.parse(document.getElementById("model-data").textContent);
+const vocabulary = new Map(model.terms.map((term, index) => [term, index]));
+const negation = new Set(model.negation);
+const privateFields = /https?:\/\/\S+|www\.\S+|[\p{L}\p{N}_.+-]+@[\p{L}\p{N}_.-]+\.[\p{L}\p{N}_-]+|(?:^|(?<=[^\p{L}\p{N}_]))(?:@|[ur]\/)[\p{L}\p{N}_.-]+|(?:\+?\d[\d ().-]{7,}\d)|\[name\]|\[nombre\]|\[deleted\]|\[removed\]/giu;
+const tokenPattern = /[\p{L}\p{N}]+|[\u{1F000}-\u{1FAFF}\u2600-\u27BF]|[!?¡¿]/gu;
+function tokens(text) {
+  return text.normalize("NFKC").replace(privateFields, "[dato]").toLowerCase().replace(/[\uFE0E\uFE0F]/g, "").match(tokenPattern) || [];
+}
+function classifyModel(words) {
+  const grams = [...words];
+  for (let i = 0; i + 1 < words.length; i++) grams.push(words[i] + " " + words[i+1]);
+  const counts = new Map();
+  for (const gram of grams) {
+    if (!vocabulary.has(gram)) continue;
+    const index = vocabulary.get(gram);
+    counts.set(index, (counts.get(index) || 0) + 1);
+  }
+  const entries = [...counts].sort((a,b) => a[0]-b[0]).map(([i,n]) => [i,(1+Math.log(n))*model.idf[i]]);
+  const length = Math.sqrt(entries.reduce((sum,[,value]) => sum+value*value,0));
+  const scores = [...model.bias];
+  for (const [i,value] of entries) {
+    for (let c=0; c<scores.length; c++) scores[c] += model.weights[i][c]*value/length;
+  }
+  return model.classes[scores.indexOf(Math.max(...scores))];
+}
+function classifyRules(words) {
+  const scores = {};
+  for (const [label, patterns] of Object.entries(model.rules)) {
+    const used = new Set();
+    scores[label] = 0;
+    for (const pattern of patterns) {
+      for (let start = 0; start + pattern.length <= words.length; start++) {
+        if (!pattern.every((word,i) => words[start+i] === word && !used.has(start+i))) continue;
+        if (model.rulesVariant === "negacion" && negation.has(words[start-1])) continue;
+        pattern.forEach((_,i) => used.add(start+i));
+        scores[label] += pattern.length > 1 ? 2 : 1;
+      }
+    }
+  }
+  const best = Math.max(...Object.values(scores));
+  const leaders = Object.keys(scores).filter(label => scores[label] === best);
+  return best && leaders.length === 1 ? leaders[0] : "neutral";
+}
+const thread = document.getElementById("thread");
+const empty = document.getElementById("empty");
+const field = document.getElementById("message");
+const status = document.getElementById("status");
+const method = document.getElementById("method");
+const updateCounter = () => {document.getElementById("counter").textContent = [...field.value].length + " / " + model.maxChars;};
+for (const key of model.classes) {
+  const [label,color] = model.palette[key];
+  const item = document.createElement("li");
+  const sample = document.createElement("span");
+  sample.className = "swatch";
+  sample.style.backgroundColor = color;
+  sample.setAttribute("aria-hidden","true");
+  item.append(sample, label);
+  document.getElementById("legend").append(item);
+}
+for (const example of model.examples) {
+  const item = document.createElement("li");
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "example";
+  button.textContent = example;
+  button.addEventListener("click", () => {field.value = example; field.focus(); updateCounter(); status.textContent = "";});
+  item.append(button);
+  document.getElementById("examples").append(item);
+}
+field.addEventListener("input", () => {updateCounter(); status.textContent = "";});
+document.getElementById("composer").addEventListener("submit", event => {
+  event.preventDefault();
+  const text = field.value.trim();
+  if ([...text].length > model.maxChars) {
+    status.textContent = "Usá hasta " + model.maxChars + " caracteres.";
+    return;
+  }
+  const words = tokens(text);
+  if (!text || !words.length || words.every(word => "!?¡¿".includes(word))) {
+    status.textContent = "Escribí un mensaje con palabras o emojis.";
+    return;
+  }
+  const label = method.value === "reglas" ? classifyRules(words) : classifyModel(words);
+  const bubble = document.createElement("article");
+  bubble.className = "bubble";
+  bubble.style.setProperty("--bubble",model.palette[label][1]);
+  const body = document.createElement("p");
+  body.textContent = text;
+  const detail = document.createElement("small");
+  const category = document.createElement("strong");
+  category.textContent = model.palette[label][0];
+  detail.append(category, " · " + method.options[method.selectedIndex].text);
+  bubble.append(body, detail);
+  empty.hidden = true;
+  thread.append(bubble);
+  thread.scrollTop = thread.scrollHeight;
+  field.value = "";
+  updateCounter();
+  status.textContent = "";
+  field.focus();
+});
+document.getElementById("clear").addEventListener("click", () => {
+  thread.querySelectorAll(".bubble").forEach(bubble => bubble.remove());
+  empty.hidden = false;
+  status.textContent = "";
+  field.focus();
+});
+</script>
+</body>
+</html>

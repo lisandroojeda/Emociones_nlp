@@ -1,0 +1,9 @@
+id,parafrasis,referencia,reglas,supervisado,tipo,analisis
+edw7914,Deseo de ver otros enlaces,afecto,neutral,afecto,Cobertura léxica,La frase expresa un deseo con «me encantaría». Las reglas carecen de esa forma. La referencia usa love para una preferencia hipotética y el modelo la recupera.
+ee7j2ux,La persona dice que ahora está enojada,enojo,enojo,tristeza,Error del modelo,El marcador explícito coincide con las reglas. La regresión asigna Tristeza a un enunciado que sí enuncia enojo.
+ed8llym,Preguntas sobre el razonamiento de otra persona,neutral,neutral,enojo,Falso positivo del modelo,La versión española tiene varias preguntas y una valoración de extrañeza. La etiqueta de referencia es Neutral y el texto no ofrece una señal clara de enojo.
+ed3vol0,Algo le resultó conmovedor,afecto,neutral,tristeza,Traducción,"En el original hay tres corazones, ausentes en español. Se pierde una señal de afecto y el adjetivo restante permite varias lecturas."
+edxoipc,Exclamación al reconocer a alguien,tristeza,tristeza,enojo,Traducción y etiqueta,"En inglés, cried out significa exclamar. «Lloré» dispara Tristeza en reglas y la puntuación se amplifica. La referencia también es discutible por la sorpresa que sugiere el original."
+eecwqtt,Lamento por una situación seguido de elogio de nombres,tristeza,afecto,afecto,Afecto y tristeza simultáneos,La referencia conserva Tristeza. Ambas salidas toman el gusto explícito de la segunda parte. La etiqueta única pierde la combinación emocional.
+eergeej,Una persona expresa cariño a otra,afecto,afecto,afecto,Acierto compartido,La expresión de cariño es directa. Las reglas encuentran la frase de afecto y el modelo coincide con la etiqueta.
+edr2ac7,Se mencionan dos tipos de animales,neutral,neutral,neutral,Acierto compartido,El comentario es descriptivo. Las reglas recurren a Neutral por falta de señales y la regresión también elige esa categoría.

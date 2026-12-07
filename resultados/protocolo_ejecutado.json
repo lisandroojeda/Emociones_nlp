@@ -1,0 +1,165 @@
+{
+  "dataset": "mrm8488/go_emotions-es-mt",
+  "lector_parquet": "lector incluido",
+  "sha256_datos": {
+    "train-00000-of-00001-1a52cf3c7c7bc803.parquet": "dd5ce58a07178fabc4c5c02b9a8057a039baf86fd0c0250af84387a3fee42260",
+    "validation-00000-of-00001-f19ff191d245b1cc.parquet": "b630d4d985d527d3116de0ddc613cafb24169b9e11b3311091640476d7d0838f",
+    "test-00000-of-00001-b851a1e51ef87315.parquet": "c23b0e860766ad3faf480839809f3f905f4ae90ef403813baf8adbc15f2a2921"
+  },
+  "sha256_codigo": {
+    "emociones.py": "5abd5ac5c2fcc8ffba12f5844aac96d3e7283540b8a955fd4345836a8d59ae6e",
+    "evaluar.py": "b5502b45b944bbedf6eaadf5bb9cea123dc0c6db266b6ce7c824922301ee2916",
+    "leer_parquet.py": "f41763fced072ce1d156f0b553a16513560df42a27cddb2ad89dbc32c8afd614"
+  },
+  "fecha_ejecucion_local": "2026-12-06",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "semilla": 20261206,
+  "max_caracteres": 280,
+  "clases": [
+    "afecto",
+    "alegria",
+    "enojo",
+    "tristeza",
+    "neutral"
+  ],
+  "soportes_y_filtros": {
+    "train": {
+      "originales": 43410,
+      "otra_etiqueta": 19363,
+      "cero_o_multiples_etiquetas": 7102,
+      "excede_280_caracteres": 57,
+      "vacio_o_sin_tokens": 15,
+      "duplicado_entre_particiones": 187,
+      "duplicado_interno": 113,
+      "conservados": 16573,
+      "neutral": 12617,
+      "enojo": 992,
+      "alegria": 819,
+      "tristeza": 807,
+      "afecto": 1338
+    },
+    "validation": {
+      "originales": 5426,
+      "cero_o_multiples_etiquetas": 878,
+      "otra_etiqueta": 2484,
+      "excede_280_caracteres": 14,
+      "duplicado_entre_particiones": 14,
+      "duplicado_interno": 4,
+      "conservados": 2032,
+      "neutral": 1576,
+      "tristeza": 82,
+      "enojo": 107,
+      "afecto": 163,
+      "alegria": 104
+    },
+    "test": {
+      "originales": 5427,
+      "otra_etiqueta": 2498,
+      "cero_o_multiples_etiquetas": 837,
+      "excede_280_caracteres": 6,
+      "vacio_o_sin_tokens": 1,
+      "duplicado_interno": 5,
+      "conservados": 2080,
+      "tristeza": 102,
+      "neutral": 1597,
+      "afecto": 158,
+      "enojo": 130,
+      "alegria": 93
+    }
+  },
+  "reglas_elegidas": "negacion",
+  "reglas_validacion": [
+    {
+      "variante": "negacion",
+      "f1_macro": 0.5575995702035728
+    },
+    {
+      "variante": "simple",
+      "f1_macro": 0.5561915697709093
+    }
+  ],
+  "modelo_elegido": {
+    "min_df": 2,
+    "l2": 0.0001,
+    "balanceado": true,
+    "f1_macro": 0.5781923706724439
+  },
+  "grilla_validacion": [
+    {
+      "min_df": 1,
+      "l2": 0.0001,
+      "balanceado": true,
+      "f1_macro": 0.5642668382880501
+    },
+    {
+      "min_df": 1,
+      "l2": 0.0001,
+      "balanceado": false,
+      "f1_macro": 0.2864133455147415
+    },
+    {
+      "min_df": 1,
+      "l2": 0.001,
+      "balanceado": true,
+      "f1_macro": 0.5535407879859499
+    },
+    {
+      "min_df": 1,
+      "l2": 0.001,
+      "balanceado": false,
+      "f1_macro": 0.23899340698047658
+    },
+    {
+      "min_df": 1,
+      "l2": 0.01,
+      "balanceado": true,
+      "f1_macro": 0.4935981710869128
+    },
+    {
+      "min_df": 1,
+      "l2": 0.01,
+      "balanceado": false,
+      "f1_macro": 0.1747228381374723
+    },
+    {
+      "min_df": 2,
+      "l2": 0.0001,
+      "balanceado": true,
+      "f1_macro": 0.5781923706724439
+    },
+    {
+      "min_df": 2,
+      "l2": 0.0001,
+      "balanceado": false,
+      "f1_macro": 0.31214046195273276
+    },
+    {
+      "min_df": 2,
+      "l2": 0.001,
+      "balanceado": true,
+      "f1_macro": 0.5673963472745056
+    },
+    {
+      "min_df": 2,
+      "l2": 0.001,
+      "balanceado": false,
+      "f1_macro": 0.2502800964065415
+    },
+    {
+      "min_df": 2,
+      "l2": 0.01,
+      "balanceado": true,
+      "f1_macro": 0.518586293055181
+    },
+    {
+      "min_df": 2,
+      "l2": 0.01,
+      "balanceado": false,
+      "f1_macro": 0.1747228381374723
+    }
+  ],
+  "epocas": 55,
+  "lote": 128,
+  "tamano_vocabulario": 28974
+}

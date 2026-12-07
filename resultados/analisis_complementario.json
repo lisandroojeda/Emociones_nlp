@@ -1,0 +1,37 @@
+{
+  "bootstrap_pareado": {
+    "replicas": 2000,
+    "semilla": 20261206,
+    "percentiles_2_5_y_97_5": [
+      -0.0488234000881086,
+      0.025630695012774884
+    ],
+    "unidad": "mensaje"
+  },
+  "longitud_descriptiva": [
+    {
+      "segmento": "hasta 5 tokens",
+      "n": 335,
+      "supervisado": 0.5425602070516066,
+      "reglas": 0.519924360320467
+    },
+    {
+      "segmento": "6 a 12 tokens",
+      "n": 687,
+      "supervisado": 0.601758822576158,
+      "reglas": 0.6854834842758335
+    },
+    {
+      "segmento": "13 tokens o más",
+      "n": 1058,
+      "supervisado": 0.6055905001617274,
+      "reglas": 0.5723268735689468
+    }
+  ],
+  "sin_senales_reglas": 1845,
+  "empates_reglas": 0,
+  "ambos_aciertan": 1405,
+  "solo_reglas_acierta": 356,
+  "solo_supervisado_acierta": 145,
+  "ambos_fallan": 174
+}
