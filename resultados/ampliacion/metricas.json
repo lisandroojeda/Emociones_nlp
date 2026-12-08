@@ -1,0 +1,797 @@
+{
+  "revision": "513a7e8bef7ef6370ac416ced97efba338c47c97",
+  "sha256": {
+    "train": "136e5a49e3fd0f270e40985b66c7c804cca649888a606ce47d0536082ea412d7",
+    "dev": "3bd2d0cabe03fcd09cc1fc4b39b2e9b554f5170fc7ac5415449bc4f55b8d0b41",
+    "test": "e82f7295d0123fd2bfa420671005398a1305f7303c1719c65582a03d8750bd48"
+  },
+  "orden_matriz": [
+    "afecto",
+    "alegria",
+    "enojo",
+    "tristeza",
+    "neutral"
+  ],
+  "clases_f1_macro": {
+    "desarrollo_goemotions": [
+      "afecto",
+      "alegria",
+      "enojo",
+      "tristeza",
+      "neutral"
+    ],
+    "dev": [
+      "alegria",
+      "enojo",
+      "tristeza"
+    ],
+    "test": [
+      "alegria",
+      "enojo",
+      "tristeza"
+    ]
+  },
+  "original_train": {
+    "originales": 43410,
+    "otra_etiqueta": 19363,
+    "cero_o_multiples_etiquetas": 7102,
+    "excede_280_caracteres": 57,
+    "vacio_o_sin_tokens": 15,
+    "duplicado_entre_particiones": 187,
+    "duplicado_interno": 113,
+    "conservados": 16573,
+    "neutral": 12617,
+    "enojo": 992,
+    "alegria": 819,
+    "tristeza": 807,
+    "afecto": 1338
+  },
+  "brighter": {
+    "test": {
+      "originales": 1695,
+      "alegria": 366,
+      "conservados": 602,
+      "multietiqueta": 591,
+      "otra_emocion": 501,
+      "tristeza": 159,
+      "enojo": 77,
+      "duplicado": 1
+    },
+    "dev": {
+      "originales": 184,
+      "tristeza": 19,
+      "conservados": 59,
+      "otra_emocion": 61,
+      "multietiqueta": 64,
+      "enojo": 8,
+      "alegria": 32
+    },
+    "train": {
+      "originales": 1996,
+      "alegria": 427,
+      "conservados": 666,
+      "otra_emocion": 552,
+      "multietiqueta": 778,
+      "enojo": 61,
+      "tristeza": 178
+    }
+  },
+  "hiperparametros_fijos": {
+    "min_df": 2,
+    "penalty": 0.0001,
+    "balanced": true,
+    "epochs": 55
+  },
+  "reglas": "negacion",
+  "lector_goemotions": "lector incluido",
+  "resultados": {
+    "desarrollo_goemotions": {
+      "reglas": {
+        "accuracy": 0.8336614173228346,
+        "n": 2032,
+        "per_class": {
+          "afecto": {
+            "precision": 0.8681318681318682,
+            "recall": 0.48466257668711654,
+            "f1": 0.6220472440944882,
+            "support": 163
+          },
+          "alegria": {
+            "precision": 0.7407407407407407,
+            "recall": 0.38461538461538464,
+            "f1": 0.5063291139240507,
+            "support": 104
+          },
+          "enojo": {
+            "precision": 0.46296296296296297,
+            "recall": 0.2336448598130841,
+            "f1": 0.3105590062111801,
+            "support": 107
+          },
+          "tristeza": {
+            "precision": 0.8333333333333334,
+            "recall": 0.3048780487804878,
+            "f1": 0.44642857142857145,
+            "support": 82
+          },
+          "neutral": {
+            "precision": 0.8458125346644482,
+            "recall": 0.9676395939086294,
+            "f1": 0.9026339153595738,
+            "support": 1576
+          }
+        },
+        "matrix": [
+          [
+            79,
+            2,
+            2,
+            1,
+            79
+          ],
+          [
+            1,
+            40,
+            1,
+            0,
+            62
+          ],
+          [
+            1,
+            0,
+            25,
+            0,
+            81
+          ],
+          [
+            0,
+            0,
+            1,
+            25,
+            56
+          ],
+          [
+            10,
+            12,
+            25,
+            4,
+            1525
+          ]
+        ],
+        "f1_macro": 0.5575995702035728,
+        "falsas_alarmas": 51,
+        "neutros": 1576,
+        "recall_deteccion": 0.39035087719298245,
+        "precision_emocion_exacta": 0.7379912663755459
+      },
+      "tfidf_original": {
+        "accuracy": 0.7445866141732284,
+        "n": 2032,
+        "per_class": {
+          "afecto": {
+            "precision": 0.7005347593582888,
+            "recall": 0.803680981595092,
+            "f1": 0.7485714285714286,
+            "support": 163
+          },
+          "alegria": {
+            "precision": 0.4580152671755725,
+            "recall": 0.5769230769230769,
+            "f1": 0.5106382978723404,
+            "support": 104
+          },
+          "enojo": {
+            "precision": 0.21933085501858737,
+            "recall": 0.5514018691588785,
+            "f1": 0.31382978723404253,
+            "support": 107
+          },
+          "tristeza": {
+            "precision": 0.4016393442622951,
+            "recall": 0.5975609756097561,
+            "f1": 0.4803921568627451,
+            "support": 82
+          },
+          "neutral": {
+            "precision": 0.9176114890400605,
+            "recall": 0.7703045685279187,
+            "f1": 0.8375301828216627,
+            "support": 1576
+          }
+        },
+        "matrix": [
+          [
+            131,
+            3,
+            4,
+            4,
+            21
+          ],
+          [
+            6,
+            60,
+            7,
+            2,
+            29
+          ],
+          [
+            3,
+            2,
+            59,
+            4,
+            39
+          ],
+          [
+            6,
+            4,
+            3,
+            49,
+            20
+          ],
+          [
+            41,
+            62,
+            196,
+            63,
+            1214
+          ]
+        ],
+        "f1_macro": 0.5781923706724439,
+        "falsas_alarmas": 362,
+        "neutros": 1576,
+        "recall_deteccion": 0.7609649122807017,
+        "precision_emocion_exacta": 0.4217207334273625
+      },
+      "tfidf_ampliado": {
+        "accuracy": 0.7554133858267716,
+        "n": 2032,
+        "per_class": {
+          "afecto": {
+            "precision": 0.7515151515151515,
+            "recall": 0.7607361963190185,
+            "f1": 0.7560975609756098,
+            "support": 163
+          },
+          "alegria": {
+            "precision": 0.38028169014084506,
+            "recall": 0.5192307692307693,
+            "f1": 0.43902439024390244,
+            "support": 104
+          },
+          "enojo": {
+            "precision": 0.2510822510822511,
+            "recall": 0.5420560747663551,
+            "f1": 0.3431952662721893,
+            "support": 107
+          },
+          "tristeza": {
+            "precision": 0.4015748031496063,
+            "recall": 0.6219512195121951,
+            "f1": 0.4880382775119617,
+            "support": 82
+          },
+          "neutral": {
+            "precision": 0.9129480614484272,
+            "recall": 0.7918781725888325,
+            "f1": 0.8481141692150866,
+            "support": 1576
+          }
+        },
+        "matrix": [
+          [
+            124,
+            11,
+            2,
+            4,
+            22
+          ],
+          [
+            6,
+            54,
+            8,
+            1,
+            35
+          ],
+          [
+            1,
+            3,
+            58,
+            5,
+            40
+          ],
+          [
+            5,
+            2,
+            2,
+            51,
+            22
+          ],
+          [
+            29,
+            72,
+            161,
+            66,
+            1248
+          ]
+        ],
+        "f1_macro": 0.5748939328437499,
+        "falsas_alarmas": 328,
+        "neutros": 1576,
+        "recall_deteccion": 0.7390350877192983,
+        "precision_emocion_exacta": 0.43157894736842106
+      }
+    },
+    "dev": {
+      "reglas": {
+        "accuracy": 0.2711864406779661,
+        "n": 59,
+        "per_class": {
+          "afecto": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "alegria": {
+            "precision": 1.0,
+            "recall": 0.09375,
+            "f1": 0.17142857142857143,
+            "support": 32
+          },
+          "enojo": {
+            "precision": 1.0,
+            "recall": 0.25,
+            "f1": 0.4,
+            "support": 8
+          },
+          "tristeza": {
+            "precision": 0.9166666666666666,
+            "recall": 0.5789473684210527,
+            "f1": 0.7096774193548387,
+            "support": 19
+          },
+          "neutral": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            6,
+            3,
+            0,
+            1,
+            22
+          ],
+          [
+            0,
+            0,
+            2,
+            0,
+            6
+          ],
+          [
+            1,
+            0,
+            0,
+            11,
+            7
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "f1_macro": 0.4270353302611367,
+        "falsas_alarmas": null,
+        "neutros": 0,
+        "recall_deteccion": 0.4067796610169492,
+        "precision_emocion_exacta": 0.6666666666666666
+      },
+      "tfidf_original": {
+        "accuracy": 0.1694915254237288,
+        "n": 59,
+        "per_class": {
+          "afecto": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "alegria": {
+            "precision": 0.5,
+            "recall": 0.03125,
+            "f1": 0.058823529411764705,
+            "support": 32
+          },
+          "enojo": {
+            "precision": 0.5,
+            "recall": 0.375,
+            "f1": 0.42857142857142855,
+            "support": 8
+          },
+          "tristeza": {
+            "precision": 0.8571428571428571,
+            "recall": 0.3157894736842105,
+            "f1": 0.46153846153846156,
+            "support": 19
+          },
+          "neutral": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            13,
+            1,
+            2,
+            1,
+            15
+          ],
+          [
+            1,
+            0,
+            3,
+            0,
+            4
+          ],
+          [
+            3,
+            1,
+            1,
+            6,
+            8
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "f1_macro": 0.3163111398405516,
+        "falsas_alarmas": null,
+        "neutros": 0,
+        "recall_deteccion": 0.5423728813559322,
+        "precision_emocion_exacta": 0.3125
+      },
+      "tfidf_ampliado": {
+        "accuracy": 0.559322033898305,
+        "n": 59,
+        "per_class": {
+          "afecto": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "alegria": {
+            "precision": 0.8181818181818182,
+            "recall": 0.5625,
+            "f1": 0.6666666666666666,
+            "support": 32
+          },
+          "enojo": {
+            "precision": 0.75,
+            "recall": 0.375,
+            "f1": 0.5,
+            "support": 8
+          },
+          "tristeza": {
+            "precision": 1.0,
+            "recall": 0.631578947368421,
+            "f1": 0.7741935483870968,
+            "support": 19
+          },
+          "neutral": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            18,
+            1,
+            0,
+            8
+          ],
+          [
+            0,
+            1,
+            3,
+            0,
+            4
+          ],
+          [
+            1,
+            3,
+            0,
+            12,
+            3
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "f1_macro": 0.6469534050179212,
+        "falsas_alarmas": null,
+        "neutros": 0,
+        "recall_deteccion": 0.7457627118644068,
+        "precision_emocion_exacta": 0.75
+      }
+    },
+    "test": {
+      "reglas": {
+        "accuracy": 0.2541528239202658,
+        "n": 602,
+        "per_class": {
+          "afecto": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "alegria": {
+            "precision": 0.9857142857142858,
+            "recall": 0.1885245901639344,
+            "f1": 0.3165137614678899,
+            "support": 366
+          },
+          "enojo": {
+            "precision": 1.0,
+            "recall": 0.03896103896103896,
+            "f1": 0.075,
+            "support": 77
+          },
+          "tristeza": {
+            "precision": 1.0,
+            "recall": 0.5094339622641509,
+            "f1": 0.675,
+            "support": 159
+          },
+          "neutral": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            49,
+            69,
+            0,
+            0,
+            248
+          ],
+          [
+            0,
+            1,
+            3,
+            0,
+            73
+          ],
+          [
+            1,
+            0,
+            0,
+            81,
+            77
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "f1_macro": 0.3555045871559633,
+        "falsas_alarmas": null,
+        "neutros": 0,
+        "recall_deteccion": 0.3388704318936877,
+        "precision_emocion_exacta": 0.75
+      },
+      "tfidf_original": {
+        "accuracy": 0.21926910299003322,
+        "n": 602,
+        "per_class": {
+          "afecto": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "alegria": {
+            "precision": 0.8571428571428571,
+            "recall": 0.09836065573770492,
+            "f1": 0.17647058823529413,
+            "support": 366
+          },
+          "enojo": {
+            "precision": 0.39622641509433965,
+            "recall": 0.2727272727272727,
+            "f1": 0.3230769230769231,
+            "support": 77
+          },
+          "tristeza": {
+            "precision": 0.75,
+            "recall": 0.4716981132075472,
+            "f1": 0.5791505791505791,
+            "support": 159
+          },
+          "neutral": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            96,
+            36,
+            26,
+            24,
+            184
+          ],
+          [
+            5,
+            3,
+            21,
+            1,
+            47
+          ],
+          [
+            21,
+            3,
+            6,
+            75,
+            54
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "f1_macro": 0.3595660301542654,
+        "falsas_alarmas": null,
+        "neutros": 0,
+        "recall_deteccion": 0.526578073089701,
+        "precision_emocion_exacta": 0.416403785488959
+      },
+      "tfidf_ampliado": {
+        "accuracy": 0.6561461794019934,
+        "n": 602,
+        "per_class": {
+          "afecto": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "alegria": {
+            "precision": 0.9202898550724637,
+            "recall": 0.6939890710382514,
+            "f1": 0.7912772585669782,
+            "support": 366
+          },
+          "enojo": {
+            "precision": 0.6785714285714286,
+            "recall": 0.24675324675324675,
+            "f1": 0.3619047619047619,
+            "support": 77
+          },
+          "tristeza": {
+            "precision": 0.8472222222222222,
+            "recall": 0.7672955974842768,
+            "f1": 0.8052805280528053,
+            "support": 159
+          },
+          "neutral": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          }
+        },
+        "matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            26,
+            254,
+            8,
+            17,
+            61
+          ],
+          [
+            4,
+            8,
+            19,
+            5,
+            41
+          ],
+          [
+            2,
+            14,
+            1,
+            122,
+            20
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "f1_macro": 0.6528208495081818,
+        "falsas_alarmas": null,
+        "neutros": 0,
+        "recall_deteccion": 0.7973421926910299,
+        "precision_emocion_exacta": 0.8229166666666666
+      }
+    }
+  }
+}
